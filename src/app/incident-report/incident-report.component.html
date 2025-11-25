@@ -1,0 +1,24 @@
+<h2>Incident Report</h2>
+
+<input type="date" [value]="date()" (input)="date.set($any($event.target).value)">
+<input placeholder="Location" [value]="location()" (input)="location.set($any($event.target).value)">
+<input placeholder="Incident Type (Flood, Typhoon, etc.)" [value]="incidentType()" (input)="incidentType.set($any($event.target).value)">
+<input placeholder="Damage Level (Minor/Moderate/Severe)" [value]="damageLevel()" (input)="damageLevel.set($any($event.target).value)">
+<input placeholder="Remarks" [value]="remarks()" (input)="remarks.set($any($event.target).value)">
+
+<button (click)="addIncident()">Add Incident</button>
+  
+<hr>
+
+<div *ngFor="let i of incidents" style="margin-bottom:10px;">
+
+  <input type="date" [(ngModel)]="i.date">
+  <input [(ngModel)]="i.location">
+  <input [(ngModel)]="i.incidentType">
+  <input [(ngModel)]="i.damageLevel">
+  <input [(ngModel)]="i.remarks">
+
+  <button (click)="updateIncident(i.id, i)">Update</button>
+  <button (click)="deleteIncident(i.id)">Delete</button>
+
+</div>

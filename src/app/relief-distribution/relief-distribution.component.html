@@ -1,0 +1,24 @@
+<h2>Relief Distribution</h2>
+
+<input type="date" [value]="date()" (input)="date.set($any($event.target).value)">
+<input placeholder="Barangay" [value]="barangay()" (input)="barangay.set($any($event.target).value)">
+<input type="number" placeholder="Number of Families" [value]="numberOfFamilies()" (input)="numberOfFamilies.set($any($event.target).valueAsNumber)">
+<input placeholder="Relief Items" [value]="reliefItems()" (input)="reliefItems.set($any($event.target).value)">
+<input placeholder="Distributed By" [value]="distributedBy()" (input)="distributedBy.set($any($event.target).value)">
+
+<button (click)="addDistribution()">Add Record</button>
+
+<hr>
+
+<div *ngFor="let r of distributions" style="margin-bottom:10px;">
+
+  <input type="date" [(ngModel)]="r.date">
+  <input [(ngModel)]="r.barangay">
+  <input type="number" [(ngModel)]="r.numberOfFamilies">
+  <input [(ngModel)]="r.reliefItems">
+  <input [(ngModel)]="r.distributedBy">
+
+  <button (click)="updateDistribution(r.id, r)">Update</button>
+  <button (click)="deleteDistribution(r.id)">Delete</button>
+
+</div>

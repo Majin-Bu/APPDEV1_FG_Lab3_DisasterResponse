@@ -1,0 +1,8 @@
+.active-link {
+    background-color: #34495e;
+    font-weight: bold;
+  }
+  a:hover {
+    background-color: #3d566e;
+  }
+  

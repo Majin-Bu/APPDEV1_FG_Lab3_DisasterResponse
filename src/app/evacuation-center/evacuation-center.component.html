@@ -1,0 +1,24 @@
+<h2>Evacuation Center Status</h2>
+
+<input placeholder="Center Name" [value]="centerName()" (input)="centerName.set($any($event.target).value)">
+<input placeholder="Barangay" [value]="barangay()" (input)="barangay.set($any($event.target).value)">
+<input type="number" placeholder="Capacity" [value]="capacity()" (input)="capacity.set($any($event.target).valueAsNumber)">
+<input type="number" placeholder="Current Population" [value]="currentPopulation()" (input)="currentPopulation.set($any($event.target).valueAsNumber)">
+<input placeholder="Status (Open/Full/Under Maintenance)" [value]="status()" (input)="status.set($any($event.target).value)">
+
+<button (click)="addCenter()">Add Center</button>
+
+<hr>
+
+<div *ngFor="let c of centers" style="margin-bottom:10px;">
+
+  <input [(ngModel)]="c.centerName">
+  <input [(ngModel)]="c.barangay">
+  <input type="number" [(ngModel)]="c.capacity">
+  <input type="number" [(ngModel)]="c.currentPopulation">
+  <input [(ngModel)]="c.status">
+
+  <button (click)="updateCenter(c.id, c)">Update</button>
+  <button (click)="deleteCenter(c.id)">Delete</button>
+ 
+</div>
